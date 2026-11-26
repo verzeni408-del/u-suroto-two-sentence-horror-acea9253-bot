@@ -1,28 +1,23 @@
-"""Two-Sentence Horror entry writer (v1, writer session).
+"""Night-yard horror entry writer, final round.
 
-Writes the exact two-sentence horror entry to /output/entry.txt
-(no trailing newline), with guards for sentence count and length.
+Produces the two-sentence horror entry and saves it to
+/output/entry.txt without a trailing newline. Stdlib only.
 """
 
 import os
 
-ENTRY = (
-    "I taught my daughter to count to ten before opening the closet. "
-    "She counted to eleven tonight, and something inside counted with her."
-)
 
-MAX_CHARS = 400
+def compose_entry():
+    opener = "The dog barks at the same corner of the yard every night at 3 a.m."
+    twist = "Last night, something in that corner barked back \u2014 in my voice."
+    return opener + " " + twist
 
 
 def main():
-    horror_text = ENTRY
-    if horror_text.count(".") != 2:
-        raise ValueError("entry must be exactly 2 sentences")
-    if not 1 <= len(horror_text) <= MAX_CHARS:
-        raise ValueError("entry must be 1-400 characters")
+    entry_text = compose_entry()
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(horror_text)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(entry_text)
 
 
 if __name__ == "__main__":
